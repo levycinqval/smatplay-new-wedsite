@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Affichage publicitaire, publicité bus Guadeloupe, Martinique et Guyane – Smartplay (prototype corrigé)</title>
+  <meta name="description" content="Prototype étudiant non officiel : version corrigée et accessible du site Smart Play.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    /* Image introuvable : remplacer par un emplacement lisible (attaché avant le chargement des images) */
+    document.addEventListener("error", function (e) {
+      var img = e.target;
+      if (!(img instanceof HTMLImageElement) || img.dataset.failed) return;
+      img.dataset.failed = "1";
+      var box = document.createElement("div");
+      box.className = "img-fallback";
+      box.textContent = img.alt ? "Image indisponible : " + img.alt : "Image indisponible";
+      if (!img.alt) box.setAttribute("aria-hidden", "true");
+      img.replaceWith(box);
+    }, true);
+  </script>
+  <!--CSS-->
+  <link rel="stylesheet" href="css/style.css">
+  <!--/CSS-->
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <p class="proto-banner">
+    Prototype étudiant non officiel – projet R3.12 (BUT MMI) – version corrigée de
+    <a href="https://www.smartplay.fr/">smartplay.fr</a>
+  </p>
+
+  <!-- ================= EN-TÊTE ================= -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logos" href="#accueil">
+        <img class="logo logo-color" src="images/logos/logo-smartplay-color.png"
+             alt="Smartplay, marquage publicitaire – accueil" width="250" height="62">
+        <img class="logo logo-white" src="images/logos/logo-smartplay-white.png"
+             alt="Smartplay, marquage publicitaire – accueil" width="250" height="62">
+      </a>
+      <span class="logo-sep" aria-hidden="true"></span>
+      <img class="logo-ue" src="images/logos/logo-ue.png"
+           alt="L’Europe s’engage en Guadeloupe avec le FEDER" width="240" height="56">
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span class="menu-toggle-bars" aria-hidden="true"></span>
+        Menu
+      </button>
+
+      <div class="nav-backdrop" hidden></div>
+      <nav id="menu-principal" class="main-nav" aria-label="Navigation principale">
+        <div class="nav-panel-head">
+          <span class="nav-panel-title">Menu</span>
+          <button class="nav-close" type="button" aria-label="Fermer le menu">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <ul class="nav-list">
+          <li><a href="#accueil" aria-current="page">Accueil</a></li>
+          <li class="has-sub">
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sous-menu-activites">
+              Nos Activités <span class="caret" aria-hidden="true"></span>
+            </button>
+            <ul class="sub-menu" id="sous-menu-activites">
+              <li><a href="https://www.smartplay.fr/publicite-bus">Publicité sur Bus</a></li>
+              <li><a href="https://www.smartplay.fr/marquage-vehicule">Marquage de véhicule</a></li>
+              <li><a href="https://www.smartplay.fr/impression-numerique">Impression numérique</a></li>
+              <li><a href="https://www.smartplay.fr/enseignes-signaletiques">Enseignes et signalétiques</a></li>
+            </ul>
+          </li>
+          <li><a href="#realisations">Nos réalisations</a></li>
+          <li><a class="nav-cta" href="#contact">Contact/Devis</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-tools">
+        <button class="theme-toggle" type="button" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true"></span>
+          <span class="theme-label">Mode sombre</span>
+        </button>
+        <a class="fb-link" href="https://www.facebook.com/smartplayy" aria-label="Smart Play sur Facebook (nouvel onglet)" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+            <rect width="24" height="24" rx="4" fill="currentColor"/>
+            <path d="M16.5 24v-9.3h3.1l.5-3.6h-3.6V8.8c0-1 .3-1.8 1.8-1.8h1.9V3.8c-.3 0-1.5-.1-2.8-.1-2.8 0-4.6 1.7-4.6 4.8v2.6H9.6v3.6h3.2V24z" fill="#fff"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+
+    <!-- ================= ACCUEIL ================= -->
+    <div id="vue-accueil">
+
+      <section class="hero" id="accueil" aria-labelledby="titre-hero">
+        <img class="hero-img" src="images/hero-air-belgium.jpg" alt="Bus habillé aux couleurs d’Air Belgium, réalisé par Smart Play">
+        <div class="hero-content">
+          <h1 id="titre-hero">SMART PLAY est le leader de la publicité sur bus</h1>
+          <p>Une équipe de professionnels, composée de créatifs et de techniciens certifiés</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Demander un devis</a>
+            <a class="btn btn-light" href="#realisations">Voir nos réalisations</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="presentation" aria-labelledby="titre-presentation">
+        <div class="container presentation-inner">
+          <img class="presentation-logo" src="images/logos/logo-smartplay-white.png" alt="" width="266" height="78">
+          <div>
+            <h2 id="titre-presentation">Affichage publicitaire, publicité sur bus Guadeloupe, Martinique et Guyane</h2>
+            <p>PME 100 % locale, SMART PLAY est le précurseur et le leader de l’<strong>affichage sur bus en Guadeloupe</strong>, <strong>Martinique</strong> et <strong>Guyane</strong>. Grâce à des accords avec 25 groupements de transport, nous vous offrons un maillage complet de votre territoire, qui s’adaptera à tous vos besoins.</p>
+            <p>250 bus de ligne, bus scolaires, bus touristiques et bus urbains, en total covering, arrières et flancs de bus, opérations de street marketing.</p>
+            <p>Avec SMART PLAY, la <strong>publicité sur bus</strong> devient facile et les combinaisons personnalisées infinies.</p>
+            <ul class="key-figures" aria-label="Chiffres clés">
+              <li><strong>25</strong> groupements de transport</li>
+              <li><strong>250</strong> bus</li>
+              <li><strong>80 %</strong> de clients fidélisés</li>
+            </ul>
+            <p class="awards">Lauréat régional du concours Talent 2007 · 2<sup>e</sup> prix de la catégorie « service » du Concours régional de la création d’entreprise 2009.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="split-section" id="publicite-bus" aria-labelledby="titre-bus">
+        <div class="container split">
+          <div class="split-text">
+            <h2 id="titre-bus">Publicité sur bus</h2>
+            <p>Précurseur et leader de l’affichage sur bus en Guadeloupe, Martinique, Guyane et Saint-Martin, notre régie publicitaire Smart Play vous permet de communiquer sur les meilleurs réseaux.</p>
+            <p>Grâce à des accords avec les principales sociétés de transport, vous bénéficierez d’un maillage complet de votre territoire qui s’adaptera à tous vos besoins.</p>
+            <a class="more-link" href="https://www.smartplay.fr/publicite-bus">En savoir plus <span class="visually-hidden">sur la publicité sur bus</span> <span aria-hidden="true">›</span></a>
+          </div>
+          <div class="split-media">
+            <img class="illustration" src="images/illustrations/img-bus.jpg" alt="Trois bus habillés de publicité (SFR, Cap Excellence, Canalbox) devant une éclaboussure orange" width="1175" height="513" loading="lazy">
+          </div>
+        </div>
+      </section>
+
+      <section class="split-section alt" id="impression" aria-labelledby="titre-impression">
+        <div class="container split split-reverse">
+          <ul class="split-media pictos" aria-label="Nos atouts en impression">
+            <li><img src="images/pictos/icone-conseil.png" alt="" width="110" height="110" loading="lazy"><span>Conseil &amp; savoir-faire</span></li>
+            <li><img src="images/pictos/icone-rapidite.png" alt="" width="110" height="110" loading="lazy"><span>Rapidité &amp; proximité</span></li>
+            <li><img src="images/pictos/icone-mesure.png" alt="" width="110" height="110" loading="lazy"><span>Toute fabrication sur mesure</span></li>
+            <li><img src="images/pictos/icone-eco.png" alt="" width="110" height="110" loading="lazy"><span>Impression éco-solvant</span></li>
+          </ul>
+          <div class="split-text">
+            <h2 id="titre-impression">Impression numérique</h2>
+            <p>Vous avez besoin d’une enseigne LED, d’un panneau, d’une PLV, d’une banderole, d’un covering ou d’une vitrophanie ? Pensez Smart Play print.</p>
+            <p>Ancrés dans une démarche écoresponsable, nous nous efforçons d’employer le meilleur de la technologie dans le respect de l’environnement.</p>
+            <a class="more-link" href="https://www.smartplay.fr/impression-numerique">En savoir plus <span class="visually-hidden">sur l’impression numérique</span> <span aria-hidden="true">›</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- NOUVEAU : réalisations intégrées à l'accueil, avec page détail -->
+      <section class="section realisations" id="realisations" aria-labelledby="titre-realisations">
+        <div class="container">
+          <h2 id="titre-realisations" class="section-title">Nos réalisations</h2>
+          <p class="section-lead">Cliquez sur un projet pour découvrir toutes ses photos, le client et les étapes de réalisation.</p>
+
+          <div class="filters" role="group" aria-label="Filtrer les réalisations par activité">
+            <button type="button" class="filter" data-filter="tous" aria-pressed="true">Toutes les activités</button>
+            <button type="button" class="filter" data-filter="marquage" aria-pressed="false">Marquage véhicule</button>
+            <button type="button" class="filter" data-filter="enseignes" aria-pressed="false">Enseignes et signalétique</button>
+            <button type="button" class="filter" data-filter="bus" aria-pressed="false">Publicité sur bus</button>
+          </div>
+          <p class="filter-status" aria-live="polite"></p>
+          <ul class="gallery" id="galerie"></ul>
+        </div>
+      </section>
+
+      <section class="section engagements" id="engagements" aria-labelledby="titre-engagements">
+        <div class="container">
+          <h2 id="titre-engagements" class="section-title">Nos engagements</h2>
+          <ul class="engagement-list">
+            <li>
+              <span class="eng-icon" aria-hidden="true"></span>
+              <h3>Smart Play s’est résolument engagé dans une démarche globale écoresponsable</h3>
+            </li>
+            <li>
+              <span class="eng-icon" aria-hidden="true"></span>
+              <h3>Encres certifiées GREENGUARD Gold et réduction des détergents</h3>
+              <p>Conformes aux normes les plus strictes et les plus complètes du monde en matière de faibles émissions de composés organiques volatils (COV) dans les espaces intérieurs, autorisant également l’utilisation du produit dans des environnements tels que les écoles et les hôpitaux.</p>
+            </li>
+            <li>
+              <span class="eng-icon" aria-hidden="true"></span>
+              <h3>Placement des déchets en filière de recyclage</h3>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- CONTACT : contraste corrigé (fini le blanc sur blanc) -->
+      <section class="section contact" id="contact" aria-labelledby="titre-contact">
+        <div class="container contact-grid">
+          <div class="contact-intro">
+            <h2 id="titre-contact" class="section-title">Nous contacter</h2>
+            <p>Un projet de publicité sur bus, de marquage, d’impression ou de signalétique ? Décrivez votre besoin, nous revenons vers vous avec une proposition.</p>
+            <p class="small">Les champs marqués d’un astérisque (<abbr title="obligatoire">*</abbr>) sont obligatoires.</p>
+          </div>
+
+          <form class="contact-form" id="form-contact" novalidate>
+            <div class="form-summary" id="form-summary" tabindex="-1" hidden></div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="nom">Nom <abbr title="obligatoire">*</abbr></label>
+                <input id="nom" name="nom" type="text" autocomplete="family-name" required aria-describedby="nom-err">
+                <p class="field-error" id="nom-err"></p>
+              </div>
+              <div class="field">
+                <label for="prenom">Prénom <abbr title="obligatoire">*</abbr></label>
+                <input id="prenom" name="prenom" type="text" autocomplete="given-name" required aria-describedby="prenom-err">
+                <p class="field-error" id="prenom-err"></p>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="email">Email <abbr title="obligatoire">*</abbr></label>
+                <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-aide email-err">
+                <p class="field-hint" id="email-aide">Exemple : nom@domaine.fr</p>
+                <p class="field-error" id="email-err"></p>
+              </div>
+              <div class="field">
+                <label for="tel">Téléphone</label>
+                <input id="tel" name="tel" type="tel" autocomplete="tel" aria-describedby="tel-aide tel-err">
+                <p class="field-hint" id="tel-aide">Facultatif. Exemple : 0690 12 34 56</p>
+                <p class="field-error" id="tel-err"></p>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="fonction">Fonction</label>
+                <input id="fonction" name="fonction" type="text" autocomplete="organization-title">
+              </div>
+              <div class="field">
+                <label for="societe">Société</label>
+                <input id="societe" name="societe" type="text" autocomplete="organization">
+              </div>
+            </div>
+            <div class="field">
+              <label for="type">Type de demande <abbr title="obligatoire">*</abbr></label>
+              <select id="type" name="type" required aria-describedby="type-err">
+                <option value="">Choisissez une activité</option>
+                <option value="bus">Publicité sur bus</option>
+                <option value="marquage">Marquage de véhicule</option>
+                <option value="impression">Impression numérique</option>
+                <option value="enseignes">Enseignes et signalétique</option>
+                <option value="autre">Autre demande</option>
+              </select>
+              <p class="field-error" id="type-err"></p>
+            </div>
+            <div class="field">
+              <label for="message">Message <abbr title="obligatoire">*</abbr></label>
+              <textarea id="message" name="message" rows="6" required aria-describedby="message-aide message-err"></textarea>
+              <p class="field-hint" id="message-aide">Précisez si possible les dimensions, les quantités et le délai souhaité.</p>
+              <p class="field-error" id="message-err"></p>
+            </div>
+            <button class="btn btn-primary btn-submit" type="submit">Envoyer</button>
+          </form>
+
+          <div class="form-success" id="form-success" tabindex="-1" hidden>
+            <h3>Merci, votre demande est prête !</h3>
+            <p id="success-text"></p>
+            <p class="small">Prototype : aucune donnée n’est réellement envoyée.</p>
+            <button class="btn btn-outline" type="button" id="new-request">Faire une autre demande</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= PAGE DÉTAIL D’UNE RÉALISATION ================= -->
+    <article id="vue-projet" class="project" hidden aria-labelledby="projet-titre"></article>
+  </main>
+
+  <!-- ================= PIED DE PAGE ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img class="logo logo-color" src="images/logos/logo-smartplay-color.png" alt="Smartplay" width="220" height="55" loading="lazy">
+        <img class="logo logo-white" src="images/logos/logo-smartplay-white.png" alt="Smartplay" width="220" height="55" loading="lazy">
+        <p class="slogan">Smart Play c’est LE PARTENAIRE<br>de votre Créativité sans limite !</p>
+      </div>
+      <div>
+        <p class="footer-title">Suivez-nous !</p>
+        <a class="footer-fb" href="https://www.facebook.com/smartplayy" target="_blank" rel="noopener">Facebook <span class="visually-hidden">(nouvel onglet)</span></a>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://www.smartplay.fr/mentions-legales">Mentions légales</a></li>
+        <li><a href="https://www.smartplay.fr/politique-confidentialite">Politique de confidentialité</a></li>
+        <li><a href="#accueil">Retour en haut de page</a></li>
+      </ul>
+    </div>
+    <p class="container footer-proto">Prototype réalisé par Lévy CINQ-VAL – BUT MMI, projet R3.12. Contenus, logos et photos : Smart Play.</p>
+  </footer>
+
+  <!--JS-->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <!--/JS-->
+</body>
+</html>
